@@ -1,0 +1,32 @@
+[tool.poetry]
+name = "soundcloud-upload-api"
+version = "0.1.0"
+description = "REST API service for uploading MP3 files to SoundCloud using cookie-based authentication"
+authors = ["Your Name <you@example.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.9"
+fastapi = "^0.109.0"
+uvicorn = {extras = ["standard"], version = "^0.27.0"}
+httpx = "^0.26.0"
+pydantic = "^2.5.3"
+cryptography = "^42.0.0"
+mutagen = "^1.47.0"
+python-multipart = "^0.0.6"
+
+[tool.poetry.group.dev.dependencies]
+hypothesis = "^6.98.0"
+pytest = "^7.4.4"
+pytest-asyncio = "^0.23.3"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
